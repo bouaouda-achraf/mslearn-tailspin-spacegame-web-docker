@@ -55,7 +55,7 @@ stages:
             artifact: drop
           - task: AzureWebApp@1
             inputs:
-              azureSubscription: 'NOM-DE-TA-SERVICE-CONNECTION'
+              azureSubscription: '$(WebAzureSubscription)'
               appType: 'webAppLinux'
               appName: '$(WebAppNameDev)'
               package: '$(Pipeline.Workspace)/drop/$(buildConfiguration)/*.zip'
@@ -78,7 +78,7 @@ stages:
             artifact: drop
           - task: AzureWebApp@1
             inputs:
-              azureSubscription: 'NOM-DE-TA-SERVICE-CONNECTION'
+              azureSubscription: '$(WebAzureSubscription)'
               appType: 'webAppLinux'
               appName: '$(WebAppNameStaging)'
               package: '$(Pipeline.Workspace)/drop/$(buildConfiguration)/*.zip'
